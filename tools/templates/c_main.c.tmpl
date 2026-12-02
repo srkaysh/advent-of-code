@@ -1,0 +1,24 @@
+// Advent of Code {{YEAR}} Day {{DAY_PAD}}
+#include "aoc/aoc_c.h"
+
+static int64_t part1(const char* input, size_t len) {
+    (void)input;
+    (void)len;
+    return 0;
+}
+
+static int64_t part2(const char* input, size_t len) {
+    (void)input;
+    (void)len;
+    return 0;
+}
+
+int main(int argc, char** argv) {
+#ifdef AOC_DAY_DIR
+    const char* day_dir = AOC_DAY_DIR;
+#else
+    const char* day_dir = "..";
+#endif
+    // Set expected sample answers (non-NULL) to verify in `--test` mode.
+    return aoc_run_day(argc, argv, day_dir, part1, part2, NULL, NULL, NULL);
+}

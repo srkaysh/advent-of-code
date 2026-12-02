@@ -1,0 +1,33 @@
+// Advent of Code {{YEAR}} Day {{DAY_PAD}}
+use aoc_utils::{lines, run_day};
+
+fn part1(input: &str) -> i64 {
+    let _lines: Vec<&str> = lines(input).collect();
+    0
+}
+
+fn part2(input: &str) -> i64 {
+    let _lines: Vec<&str> = lines(input).collect();
+    0
+}
+
+fn main() {
+    run_day(concat!(env!("CARGO_MANIFEST_DIR"), "/.."), part1, part2);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SAMPLE: &str = include_str!("../../sample.txt");
+
+    #[test]
+    fn test_part1_sample() {
+        assert_eq!(part1(SAMPLE), 0);
+    }
+
+    #[test]
+    fn test_part2_sample() {
+        assert_eq!(part2(SAMPLE), 0);
+    }
+}

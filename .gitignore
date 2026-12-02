@@ -1,0 +1,31 @@
+# Secrets & local configuration
+.env
+.env.*
+!.env.example
+
+# Advent of Code puzzle inputs & cached pages (per AoC automation/copyright policy)
+.aoc_cache/
+**/input.txt
+**/input_*.txt
+**/question.md
+**/puzzle.html
+**/puzzle.md
+
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# C / C++ build artifacts & IDE generated files
+/build/
+compile_commands.json
+*.dSYM/
+*.o
+*.a
+
+# OS / Editor files
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

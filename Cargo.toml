@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "libs/rust/aoc_utils",
+    "tools/aoc_cli",
+    "2026/day01/rust",
+    "2026/day02/rust",
+]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"

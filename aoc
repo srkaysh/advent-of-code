@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+# Wrapper script for the Advent of Code CLI (`aoc_cli`).
+# Ensures the release binary is built and up to date before executing it.
+
+set -eu  # Exit immediately on command failure or unset variable reference.
+
+# Resolve the repository root from the script's location regardless of caller cwd.
+# Clear CDPATH so `cd` never prints a directory or resolves relative to CDPATH.
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+BIN="$SCRIPT_DIR/target/release/aoc_cli"
+
+# Build (or rebuild) `aoc_cli` if the release binary is missing/not executable or if
+# any CLI source file or compile-time-embedded template (`include_str!`) is newer.
+if [ ! -x "$BIN" ] || [ -n "$(find "$SCRIPT_DIR/tools/aoc_cli" "$SCRIPT_DIR/tools/templates" -type f -newer "$BIN" 2>/dev/null)" ]; then
+    cargo build --release --quiet --manifest-path "$SCRIPT_DIR/Cargo.toml" -p aoc_cli
+fi
+
+# Replace the shell process with `aoc_cli`, forwarding all arguments and preserving exit status.
+exec "$BIN" "$@"
